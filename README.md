@@ -1,4 +1,4 @@
-# Workspace Cleaner
+# Auto Close Programs
 
 A simple Windows Forms application that safely closes all open application windows while preserving critical system processes.
 
