@@ -131,7 +131,7 @@ namespace WorkspaceCleaner
                     {
                         // Individual process errors are silently ignored
                         // (e.g., access denied for system processes)
-                        Debug.WriteLine($"Could not close {process.ProcessName}: {ex.Message}");
+                        Debug.WriteLine(string.Format("Could not close {0}: {1}", process.ProcessName, ex.Message));
                     }
                     finally
                     {
@@ -140,7 +140,7 @@ namespace WorkspaceCleaner
                 }
 
                 // Update status
-                lblStatus.Text = $"Closed {closedCount} application(s)";
+                lblStatus.Text = string.Format("Closed {0} application(s)", closedCount);
                 lblStatus.ForeColor = Color.Green;
             }
             catch (Exception ex)
@@ -148,7 +148,7 @@ namespace WorkspaceCleaner
                 lblStatus.Text = "Error occurred";
                 lblStatus.ForeColor = Color.Red;
                 MessageBox.Show(
-                    $"An error occurred: {ex.Message}",
+                    string.Format("An error occurred: {0}", ex.Message),
                     "Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error
